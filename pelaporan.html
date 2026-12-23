@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pelaporan - BANK NUSANTARA</title>
+<title>Pelaporan - Bank Damara</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -225,7 +225,7 @@ body{font-family:'Inter','Segoe UI',Tahoma,sans-serif;color:var(--text-dark);lin
 <div class="top-bar">
     <div class="container">
         <div class="top-bar-left">
-            <span><i class="fas fa-phone"></i> 1500-888</span>
+            <span><i class="fas fa-phone"></i> (0370) 6149357, 613894, 6810565</span>
             <span><i class="fas fa-envelope"></i> info@bankdamara.co.id</span>
         </div>
         <div class="top-bar-right">
@@ -240,11 +240,7 @@ body{font-family:'Inter','Segoe UI',Tahoma,sans-serif;color:var(--text-dark);lin
 <header class="header" id="mainHeader">
     <div class="container">
         <a href="index.html" class="logo">
-            <div class="logo-icon">BN</div>
-            <div class="logo-text">
-                <h1>BANK NUSANTARA</h1>
-                <span>Trusted Since 1985</span>
-            </div>
+            <img src="logo.png" alt="Bank Damara" style="height:42px;width:auto;object-fit:contain;border-radius:8px;">
         </a>
         <nav class="nav">
             <ul class="nav-menu" id="navMenu">
@@ -294,7 +290,7 @@ body{font-family:'Inter','Segoe UI',Tahoma,sans-serif;color:var(--text-dark);lin
                     <span style="color:var(--secondary)">Pelaporan</span>
                 </div>
                 <h1>Transparansi & <span class="gold">Pelaporan</span></h1>
-                <p>Akses publikasi laporan keuangan, laporan tahunan, GCG, dan saluran pengaduan konsumen BANK NUSANTARA secara transparan dan akuntabel.</p>
+                <p>Akses publikasi laporan keuangan, laporan tahunan, GCG, dan saluran pengaduan konsumen Bank Damara secara transparan dan akuntabel.</p>
             </div>
             <div class="page-hero-visual">
                 <i class="fas fa-file-alt"></i>
@@ -429,7 +425,7 @@ body{font-family:'Inter','Segoe UI',Tahoma,sans-serif;color:var(--text-dark);lin
                     <div class="content-body">
                         <div class="content-description">
                             <i class="fas fa-info-circle" style="color:#c8a951"></i>
-                            Laporan Keuangan Triwulan BANK NUSANTARA dipublikasikan sesuai ketentuan OJK untuk memberikan transparansi kinerja keuangan kepada publik.
+                            Laporan Keuangan Triwulan Bank Damara dipublikasikan sesuai ketentuan OJK untuk memberikan transparansi kinerja keuangan kepada publik.
                         </div>
                         <div class="report-grid" id="grid-publikasi">
                             <!-- Diisi oleh JS -->
@@ -449,7 +445,7 @@ body{font-family:'Inter','Segoe UI',Tahoma,sans-serif;color:var(--text-dark);lin
                     <div class="content-body">
                         <div class="content-description">
                             <i class="fas fa-info-circle" style="color:#c8a951"></i>
-                            Dokumen resmi tahunan BANK NUSANTARA yang mencakup kinerja perusahaan, tata kelola, dan komitmen keberlanjutan.
+                            Dokumen resmi tahunan Bank Damara yang mencakup kinerja perusahaan, tata kelola, dan komitmen keberlanjutan.
                         </div>
                         <div class="report-grid" id="grid-tahunan"></div>
                     </div>
@@ -480,9 +476,9 @@ body{font-family:'Inter','Segoe UI',Tahoma,sans-serif;color:var(--text-dark);lin
     <div class="container">
         <div class="footer-grid">
             <div class="footer-col">
-                <h4>Tentang BANK NUSANTARA</h4>
-                <p>Bank nasional terpercaya sejak 1985 dengan layanan perbankan terbaik dan keamanan tinggi.</p>
-                <p><i class="fas fa-map-marker-alt" style="color:var(--secondary)"></i> Jl. Jend. Sudirman Kav. 88, Jakarta Pusat 10220</p>
+                <h4>Tentang Bank Damara</h4>
+                <p>Tangguh Dalam Melayani.</p>
+                <p><i class="fas fa-map-marker-alt" style="color:var(--secondary)"></i> Jl. Imam Bonjol No. 7X Gerung – Lombok Barat – NTB</p>
                 <div class="footer-social">
                     <a href="#"><i class="fab fa-facebook-f"></i></a>
                     <a href="#"><i class="fab fa-twitter"></i></a>
@@ -522,7 +518,7 @@ body{font-family:'Inter','Segoe UI',Tahoma,sans-serif;color:var(--text-dark);lin
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 BANK NUSANTARA. Seluruh hak cipta dilindungi. Terdaftar dan diawasi OJK.</p>
+            <p>&copy; 2026 Bank Damara. Seluruh hak cipta dilindungi. Terdaftar dan diawasi OJK.</p>
             <div class="footer-bottom-links">
                 <a href="#">Kebijakan Privasi</a>
                 <a href="#">Syarat & Ketentuan</a>
@@ -610,17 +606,17 @@ function showReport(btn,category,type,year){
         if(type==='tahunan'){
             titleEl.textContent='Laporan Tahunan';
             subtitleEl.textContent='Tahun '+year;
-            gridEl.innerHTML=buildTahunanCards(year,'Laporan Tahunan','Laporan Tahunan BANK NUSANTARA tahun '+year+' memuat ringkasan kinerja, strategi, dan pencapaian perusahaan selama satu tahun buku.');
+            gridEl.innerHTML=buildTahunanCards(year,'Laporan Tahunan','Laporan Tahunan Bank Damara tahun '+year+' memuat ringkasan kinerja, strategi, dan pencapaian perusahaan selama satu tahun buku.');
         }
         else if(type==='berkelanjutan'){
             titleEl.textContent='Laporan Berkelanjutan';
             subtitleEl.textContent='Tahun '+year;
-            gridEl.innerHTML=buildTahunanCards(year,'Laporan Berkelanjutan','Laporan Keberlanjutan (Sustainability Report) BANK NUSANTARA tahun '+year+' tentang komitmen ESG.');
+            gridEl.innerHTML=buildTahunanCards(year,'Laporan Berkelanjutan','Laporan Keberlanjutan (Sustainability Report) Bank Damara tahun '+year+' tentang komitmen ESG.');
         }
         else if(type==='gcg'){
             titleEl.textContent='Laporan GCG (Tata Kelola)';
             subtitleEl.textContent='Tahun '+year;
-            gridEl.innerHTML=buildTahunanCards(year,'Laporan GCG','Laporan Good Corporate Governance (GCG) BANK NUSANTARA tahun '+year+'.');
+            gridEl.innerHTML=buildTahunanCards(year,'Laporan GCG','Laporan Good Corporate Governance (GCG) Bank Damara tahun '+year+'.');
         }
     }
     else if(category==='pengaduan'){
@@ -716,7 +712,7 @@ function buildPengaduanKonsumen(){
     return `
         <div class="content-description">
             <i class="fas fa-shield-alt" style="color:#c8a951"></i>
-            BANK NUSANTARA berkomitmen memberikan pelayanan terbaik. Jika Anda mengalami kendala atau ketidakpuasan terhadap produk/layanan kami, silakan sampaikan pengaduan melalui saluran resmi di bawah ini.
+            Bank Damara berkomitmen memberikan pelayanan terbaik. Jika Anda mengalami kendala atau ketidakpuasan terhadap produk/layanan kami, silakan sampaikan pengaduan melalui saluran resmi di bawah ini.
         </div>
 
         <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px" class="pk-grid">
@@ -724,7 +720,7 @@ function buildPengaduanKonsumen(){
                 <div style="width:40px;height:40px;min-width:40px;border-radius:10px;background:linear-gradient(135deg,#e3f2fd,#bbdefb);display:flex;align-items:center;justify-content:center"><i class="fas fa-phone" style="color:#1565c0;font-size:16px"></i></div>
                 <div>
                     <div style="font-size:10px;color:#94a3b8;font-weight:700;letter-spacing:.5px;text-transform:uppercase">Call Center</div>
-                    <div style="font-size:14px;color:#023b96;font-weight:700">1500-888</div>
+                    <div style="font-size:14px;color:#023b96;font-weight:700">(0370) 6149357, 613894, 6810565</div>
                 </div>
             </div>
             <div style="padding:14px;background:#fff;border:1px solid #eef2f7;border-radius:10px;display:flex;align-items:center;gap:12px">
@@ -764,7 +760,7 @@ function buildWBS(){
     return `
         <div class="wbs-card">
             <h4><i class="fas fa-user-secret"></i> Whistleblowing System (WBS)</h4>
-            <p>Saluran pelaporan internal BANK NUSANTARA untuk mengungkapkan dugaan pelanggaran, kecurangan (fraud), korupsi, gratifikasi, atau tindakan tidak etis yang dilakukan oleh karyawan, direksi, atau pihak terkait dengan bank.</p>
+            <p>Saluran pelaporan internal Bank Damara untuk mengungkapkan dugaan pelanggaran, kecurangan (fraud), korupsi, gratifikasi, atau tindakan tidak etis yang dilakukan oleh karyawan, direksi, atau pihak terkait dengan bank.</p>
 
             <div class="wbs-channels">
                 <div class="wbs-channel">
@@ -785,14 +781,14 @@ function buildWBS(){
                     <i class="fas fa-mail-bulk"></i>
                     <div class="wbs-channel-text">
                         <div class="label">Surat Tertutup</div>
-                        <div class="val">Komite Audit — Gedung Pusat Lt. 12</div>
+                        <div class="val">Audit Internal — Kantor Pusat</div>
                     </div>
                 </div>
                 <div class="wbs-channel">
                     <i class="fas fa-phone-alt"></i>
                     <div class="wbs-channel-text">
                         <div class="label">Hotline WBS</div>
-                        <div class="val">+62 21-5088-7700 (ext. 9999)</div>
+                        <div class="val">(0370) 6149357</div>
                     </div>
                 </div>
             </div>
@@ -821,9 +817,8 @@ document.addEventListener('DOMContentLoaded',function(){
     document.getElementById('grid-publikasi').innerHTML=buildTriwulanCards('2026');
 });
 </script>
-
 <!-- ============================================================ -->
-<!-- 🔒 Proteksi Konten (Disesuaikan Tema BANK DAMARA)             -->
+<!-- 🔒 Proteksi Konten (Disesuaikan dengan Tema Premium/Luxury)     -->
 <!-- ============================================================ -->
 <script>
 (function() {
@@ -862,36 +857,58 @@ document.addEventListener('DOMContentLoaded',function(){
         const toast = document.createElement('div');
         toast.style.cssText = `
             position: fixed; top: 20px; right: 20px; z-index: 99999;
-            background: linear-gradient(135deg, #023b96, #1a5bc7);
-            color: white; padding: 14px 20px; border-radius: 10px;
-            font-weight: 600; font-size: 0.9rem; box-shadow: 0 4px 15px rgba(2,59,150,0.3);
-            font-family: 'Inter', sans-serif;
-            animation: slideInToast 0.3s ease-out;
-            border-left: 4px solid #c8a951;
+            background: linear-gradient(135deg, #0a1a2e, #1a2a4a);
+            color: #f5f5f5; padding: 16px 24px; border-radius: 12px;
+            font-weight: 600; font-size: 0.95rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.6), 0 0 20px rgba(212,175,55,0.15);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            animation: slideInToast 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 1px solid rgba(212,175,55,0.3);
+            border-left: 4px solid #D4AF37;
+            backdrop-filter: blur(10px);
+            letter-spacing: 0.3px;
         `;
         toast.textContent = message;
         document.body.appendChild(toast);
         setTimeout(() => {
             toast.style.opacity = '0';
-            toast.style.transition = 'opacity 0.3s';
-            setTimeout(() => toast.remove(), 300);
-        }, 2500);
+            toast.style.transform = 'translateX(20px)';
+            toast.style.transition = 'all 0.4s ease';
+            setTimeout(() => toast.remove(), 400);
+        }, 3000);
     }
 
     const style = document.createElement('style');
     style.textContent = `
         @keyframes slideInToast {
-            from { transform: translateX(100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
+            from { 
+                transform: translateX(120%); 
+                opacity: 0;
+            }
+            to { 
+                transform: translateX(0); 
+                opacity: 1; 
+            }
         }
-        body { -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; }
-        input, textarea, select { -webkit-user-select: text; -moz-user-select: text; -ms-user-select: text; user-select: text; }
+        body { 
+            -webkit-user-select: none; 
+            -moz-user-select: none; 
+            -ms-user-select: none; 
+            user-select: none; 
+        }
+        input, textarea, select { 
+            -webkit-user-select: text; 
+            -moz-user-select: text; 
+            -ms-user-select: text; 
+            user-select: text; 
+        }
     `;
     document.head.appendChild(style);
 
-    console.log('%c🔒 Proteksi Konten Aktif', 'color: #023b96; font-size: 14px; font-weight: bold;');
+    console.log('%c🔒 Proteksi Konten Aktif', 'color: #D4AF37; font-size: 14px; font-weight: bold; background: #0a1a2e; padding: 8px 12px; border-radius: 4px;');
 })();
 </script>
-
+    
 </body>
 </html>
+
