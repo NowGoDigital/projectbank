@@ -81,6 +81,8 @@
       justify-content: space-between;
       align-items: center;
       transition: all 0.2s;
+      flex-wrap: wrap;
+      gap: 12px;
     }
     .page-item:hover {
       border-color: #3b82f6;
@@ -90,6 +92,8 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      flex: 1;
+      min-width: 200px;
     }
     .page-icon {
       width: 40px;
@@ -101,6 +105,7 @@
       align-items: center;
       justify-content: center;
       font-weight: 700;
+      flex-shrink: 0;
     }
     .page-name { font-weight: 600; color: #0f172a; }
     .page-meta { font-size: 12px; color: #64748b; margin-top: 2px; }
@@ -123,6 +128,8 @@
     .btn-secondary:hover { background: #cbd5e1; }
     .btn-danger { background: #fee2e2; color: #dc2626; }
     .btn-danger:hover { background: #fecaca; }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-success:hover { background: #15803d; }
     .action-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
     .info-box {
       background: #eff6ff;
@@ -134,6 +141,45 @@
       color: #1e40af;
     }
     .info-box strong { display: block; margin-bottom: 4px; }
+    .content-preview {
+      margin-top: 12px;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      font-size: 12px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    .content-item {
+      padding: 8px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .content-item:last-child { border-bottom: none; }
+    .content-id {
+      font-family: monospace;
+      color: #3b82f6;
+      font-weight: 600;
+    }
+    .content-type {
+      font-size: 10px;
+      padding: 2px 6px;
+      background: #dbeafe;
+      color: #1e40af;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .content-value {
+      font-size: 11px;
+      color: #64748b;
+      max-width: 300px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     .empty-state {
       text-align: center;
       padding: 40px 20px;
@@ -144,6 +190,31 @@
       height: 60px;
       margin-bottom: 12px;
       opacity: 0.5;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      background: #16a34a;
+      color: #fff;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-left: 8px;
+    }
+    .badge-warning {
+      background: #f59e0b;
+    }
+    .toggle-preview {
+      background: none;
+      border: none;
+      color: #3b82f6;
+      cursor: pointer;
+      font-size: 12px;
+      text-decoration: underline;
+      padding: 0;
+    }
+    .toggle-preview:hover {
+      color: #1e40af;
     }
   </style>
 </head>
@@ -183,7 +254,7 @@
 
     <div class="info-box">
       <strong>💡 Cara Menggunakan CMS:</strong>
-      Klik tombol "Edit" pada halaman yang ingin diubah. Anda akan diarahkan ke halaman tersebut dalam mode editor. 
+      Klik tombol <strong>"Edit Langsung"</strong> pada halaman yang ingin diubah. Anda akan otomatis login dan diarahkan ke halaman tersebut dalam mode editor. 
       Arahkan mouse ke konten yang ingin diedit, lalu klik ikon pensil ✏️ yang muncul.
     </div>
 
@@ -208,11 +279,31 @@
     ];
 
     const STORAGE_KEY = 'cms_damara_data';
+    const AUTH_KEY = 'cms_damara_auth';
 
     function loadData() {
       try {
         return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
       } catch { return {}; }
+    }
+
+    function saveData(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        return true;
+      } catch { return false; }
+    }
+
+    // ✅ FIX: Auto-login sebelum redirect
+    function editPage(file) {
+      // Set auth token
+      localStorage.setItem(AUTH_KEY, JSON.stringify({
+        user: 'admin',
+        timestamp: Date.now()
+      }));
+      
+      // Redirect ke halaman dengan auto-login
+      window.open(file, '_blank');
     }
 
     function renderPages() {
@@ -236,20 +327,28 @@
           }
         });
 
+        const hasContent = count > 0;
+        const previewId = `preview-${page.file.replace('.', '-')}`;
+
         return `
           <div class="page-item">
             <div class="page-item-info">
               <div class="page-icon">${page.icon}</div>
-              <div>
-                <div class="page-name">${page.name}</div>
-                <div class="page-meta">${page.desc} • ${count} konten diedit</div>
+              <div style="flex:1">
+                <div class="page-name">
+                  ${page.name}
+                  ${hasContent ? `<span class="badge">${count} diedit</span>` : '<span class="badge badge-warning">Belum diedit</span>'}
+                </div>
+                <div class="page-meta">${page.desc}</div>
+                ${hasContent ? `<button class="toggle-preview" onclick="togglePreview('${previewId}')">👁️ Lihat konten yang diedit</button>` : ''}
+                ${hasContent ? `<div class="content-preview" id="${previewId}" style="display:none">${renderContentPreview(pageData)}</div>` : ''}
               </div>
             </div>
             <div class="action-buttons">
-              <a href="${page.file}" class="btn btn-primary" target="_blank">
-                ✏️ Edit
-              </a>
-              ${count > 0 ? `<button class="btn btn-danger" onclick="resetPage('${page.file}')">Reset</button>` : ''}
+              <button class="btn btn-success" onclick="editPage('${page.file}')">
+                ✏️ Edit Langsung
+              </button>
+              ${hasContent ? `<button class="btn btn-danger" onclick="resetPage('${page.file}')">🗑️ Reset</button>` : ''}
             </div>
           </div>
         `;
@@ -266,6 +365,31 @@
       document.getElementById('stat-updated').textContent = lastUpdate 
         ? new Date(lastUpdate).toLocaleString('id-ID')
         : 'Belum ada';
+    }
+
+    function renderContentPreview(pageData) {
+      return Object.entries(pageData).map(([id, item]) => {
+        const value = item.type === 'html' 
+          ? item.value.replace(/<[^>]*>/g, '').substring(0, 50)
+          : item.value.substring(0, 50);
+        
+        return `
+          <div class="content-item">
+            <div>
+              <span class="content-id">${id}</span>
+              <span class="content-type">${item.type}</span>
+            </div>
+            <div class="content-value" title="${item.value.replace(/"/g, '&quot;')}">${value}${value.length >= 50 ? '...' : ''}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function togglePreview(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.style.display = el.style.display === 'none' ? 'block' : 'none';
+      }
     }
 
     function exportData() {
@@ -288,7 +412,7 @@
         try {
           const data = JSON.parse(e.target.result);
           if (confirm('Import akan MENGGANTI semua data. Lanjutkan?')) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            saveData(data);
             alert('✅ Data berhasil di-import!');
             renderPages();
           }
@@ -303,7 +427,7 @@
       if (confirm(`Reset semua konten di "${file}"?`)) {
         const data = loadData();
         delete data[file];
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        saveData(data);
         renderPages();
       }
     }
