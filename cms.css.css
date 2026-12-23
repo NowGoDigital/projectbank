@@ -1,0 +1,379 @@
+/* ============================================
+   CMS DAMARA - Content Management System
+   Styling untuk mode admin & editor
+   ============================================ */
+
+/* === Floating Login Button (selalu terlihat) === */
+.cms-login-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #0f172a;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.3s;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.cms-login-btn:hover {
+  background: #1e40af;
+  transform: translateY(-2px);
+}
+.cms-login-btn svg { width: 16px; height: 16px; }
+
+/* === Admin Toolbar (muncul saat login) === */
+.cms-toolbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(135deg, #0f172a, #1e40af);
+  color: #fff;
+  padding: 8px 20px;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 9999;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+body.cms-admin-mode .cms-toolbar { display: flex; }
+body.cms-admin-mode { padding-top: 48px; }
+
+.cms-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cms-toolbar-logo {
+  background: #fff;
+  color: #1e40af;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 12px;
+}
+.cms-toolbar-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cms-toolbar-dot {
+  width: 8px;
+  height: 8px;
+  background: #22c55e;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.cms-toolbar-actions {
+  display: flex;
+  gap: 8px;
+}
+.cms-toolbar-btn {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+.cms-toolbar-btn:hover { background: rgba(255,255,255,0.25); }
+.cms-toolbar-btn.danger:hover { background: #dc2626; border-color: #dc2626; }
+
+/* === Mode Admin: Highlight Editable Elements === */
+body.cms-admin-mode [data-cms-id] {
+  position: relative;
+  outline: 2px dashed transparent;
+  outline-offset: 4px;
+  transition: outline 0.2s, background 0.2s;
+  cursor: pointer;
+}
+body.cms-admin-mode [data-cms-id]:hover {
+  outline: 2px dashed #3b82f6;
+  background: rgba(59, 130, 246, 0.05);
+}
+
+/* === Pencil Icon === */
+.cms-pencil {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 28px;
+  height: 28px;
+  background: #3b82f6;
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  transition: all 0.2s;
+}
+.cms-pencil:hover {
+  background: #1e40af;
+  transform: scale(1.1);
+}
+.cms-pencil svg { width: 14px; height: 14px; }
+body.cms-admin-mode [data-cms-id]:hover .cms-pencil { display: flex; }
+
+/* === Modal Editor === */
+.cms-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 20px;
+}
+.cms-modal-overlay.active { display: flex; }
+
+.cms-modal {
+  background: #fff;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  animation: modalSlideIn 0.3s ease-out;
+}
+@keyframes modalSlideIn {
+  from { transform: translateY(-30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.cms-modal-header {
+  padding: 16px 20px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cms-modal-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cms-modal-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #64748b;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cms-modal-close:hover { background: #e2e8f0; color: #0f172a; }
+
+.cms-modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.cms-field { margin-bottom: 16px; }
+.cms-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 6px;
+}
+.cms-field input[type="text"],
+.cms-field input[type="url"],
+.cms-field textarea,
+.cms-field select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: border 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+.cms-field input:focus,
+.cms-field textarea:focus,
+.cms-field select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+}
+.cms-field textarea {
+  min-height: 120px;
+  resize: vertical;
+  font-family: 'Courier New', monospace;
+}
+.cms-field-hint {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.cms-field-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.cms-field-tab {
+  padding: 8px 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.cms-field-tab.active {
+  color: #3b82f6;
+  border-bottom-color: #3b82f6;
+}
+
+.cms-modal-footer {
+  padding: 16px 20px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.cms-btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+.cms-btn-secondary {
+  background: #e2e8f0;
+  color: #475569;
+}
+.cms-btn-secondary:hover { background: #cbd5e1; }
+.cms-btn-primary {
+  background: #3b82f6;
+  color: #fff;
+}
+.cms-btn-primary:hover { background: #1e40af; }
+
+/* === Toast Notification === */
+.cms-toast {
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  background: #0f172a;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  z-index: 10001;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  animation: toastSlide 0.3s ease-out;
+}
+.cms-toast.show { display: flex; }
+.cms-toast.success { background: #16a34a; }
+.cms-toast.error { background: #dc2626; }
+@keyframes toastSlide {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* === Login Modal === */
+.cms-login-modal {
+  max-width: 400px;
+}
+.cms-login-logo {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.cms-login-logo-icon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #3b82f6, #1e40af);
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  margin-bottom: 12px;
+}
+.cms-login-logo-icon svg { width: 32px; height: 32px; }
+.cms-login-logo h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #0f172a;
+}
+.cms-login-logo p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #64748b;
+}
+.cms-login-error {
+  background: #fef2f2;
+  color: #dc2626;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  display: none;
+}
+.cms-login-error.show { display: block; }
+
+/* === Responsive === */
+@media (max-width: 640px) {
+  .cms-toolbar {
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+  .cms-toolbar-actions { width: 100%; justify-content: flex-end; }
+  .cms-toolbar-btn { padding: 6px 10px; font-size: 12px; }
+  .cms-modal { max-height: 95vh; }
+  body.cms-admin-mode { padding-top: 90px; }
+}

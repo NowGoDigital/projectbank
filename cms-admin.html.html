@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMS Admin - Bank Damara</title>
+  <link rel="stylesheet" href="cms.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: #f1f5f9;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .admin-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .admin-header {
+      background: linear-gradient(135deg, #0f172a, #1e40af);
+      color: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .admin-header h1 {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+    .admin-header p { opacity: 0.8; font-size: 14px; }
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .stat-label {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 4px;
+    }
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .admin-section {
+      background: #fff;
+      padding: 24px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .admin-section h2 {
+      font-size: 18px;
+      margin-bottom: 16px;
+      color: #0f172a;
+    }
+    .page-list {
+      display: grid;
+      gap: 10px;
+    }
+    .page-item {
+      padding: 14px 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.2s;
+    }
+    .page-item:hover {
+      border-color: #3b82f6;
+      background: #eff6ff;
+    }
+    .page-item-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .page-icon {
+      width: 40px;
+      height: 40px;
+      background: #dbeafe;
+      color: #1e40af;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+    .page-name { font-weight: 600; color: #0f172a; }
+    .page-meta { font-size: 12px; color: #64748b; margin-top: 2px; }
+    .btn {
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: #3b82f6; color: #fff; }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-secondary { background: #e2e8f0; color: #475569; }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-danger { background: #fee2e2; color: #dc2626; }
+    .btn-danger:hover { background: #fecaca; }
+    .action-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+    .info-box {
+      background: #eff6ff;
+      border-left: 4px solid #3b82f6;
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: #1e40af;
+    }
+    .info-box strong { display: block; margin-bottom: 4px; }
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #94a3b8;
+    }
+    .empty-state svg {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 12px;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-container">
+    <div class="admin-header">
+      <div>
+        <h1>🏦 CMS Bank Damara</h1>
+        <p>Content Management System — Kelola konten website dengan mudah</p>
+      </div>
+      <div class="action-buttons">
+        <button class="btn btn-secondary" onclick="exportData()">📥 Export Backup</button>
+        <button class="btn btn-secondary" onclick="document.getElementById('import-file').click()">📤 Import</button>
+        <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
+        <button class="btn btn-danger" onclick="resetAll()">🗑️ Reset Semua</button>
+      </div>
+    </div>
+
+    <div class="admin-stats">
+      <div class="stat-card">
+        <div class="stat-label">Total Halaman</div>
+        <div class="stat-value" id="stat-pages">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Konten Diedit</div>
+        <div class="stat-value" id="stat-content">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Ukuran Data</div>
+        <div class="stat-value" id="stat-size">0 KB</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Terakhir Update</div>
+        <div class="stat-value" id="stat-updated" style="font-size:16px;">-</div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>💡 Cara Menggunakan CMS:</strong>
+      Klik tombol "Edit" pada halaman yang ingin diubah. Anda akan diarahkan ke halaman tersebut dalam mode editor. 
+      Arahkan mouse ke konten yang ingin diedit, lalu klik ikon pensil ✏️ yang muncul.
+    </div>
+
+    <div class="admin-section">
+      <h2>📄 Daftar Halaman Website</h2>
+      <div class="page-list" id="page-list">
+        <!-- Diisi oleh JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PAGES = [
+      { file: 'index.html', name: 'Beranda', icon: '🏠', desc: 'Halaman utama website' },
+      { file: 'tabungan.html', name: 'Tabungan', icon: '💰', desc: '5 produk tabungan' },
+      { file: 'deposito.html', name: 'Deposito', icon: '📊', desc: 'Produk deposito & simulasi' },
+      { file: 'pinjaman.html', name: 'Pinjaman', icon: '💳', desc: '3 produk kredit' },
+      { file: 'simulasi-pinjaman.html', name: 'Simulasi Pinjaman', icon: '🧮', desc: 'Kalkulator pinjaman' },
+      { file: 'layanan.html', name: 'Layanan', icon: '🔄', desc: 'Transfer & PPOB' },
+      { file: 'lelang.html', name: 'Lelang Agunan', icon: '🏷️', desc: 'Aset lelang' },
+      { file: 'pelaporan.html', name: 'Pelaporan', icon: '📑', desc: 'Publikasi & pengaduan' }
+    ];
+
+    const STORAGE_KEY = 'cms_damara_data';
+
+    function loadData() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch { return {}; }
+    }
+
+    function renderPages() {
+      const data = loadData();
+      const list = document.getElementById('page-list');
+      
+      let totalPages = 0;
+      let totalContent = 0;
+      let lastUpdate = null;
+
+      list.innerHTML = PAGES.map(page => {
+        const pageData = data[page.file] || {};
+        const count = Object.keys(pageData).length;
+        totalPages++;
+        totalContent += count;
+
+        // Cari update terakhir
+        Object.values(pageData).forEach(item => {
+          if (item.updatedAt && (!lastUpdate || new Date(item.updatedAt) > new Date(lastUpdate))) {
+            lastUpdate = item.updatedAt;
+          }
+        });
+
+        return `
+          <div class="page-item">
+            <div class="page-item-info">
+              <div class="page-icon">${page.icon}</div>
+              <div>
+                <div class="page-name">${page.name}</div>
+                <div class="page-meta">${page.desc} • ${count} konten diedit</div>
+              </div>
+            </div>
+            <div class="action-buttons">
+              <a href="${page.file}" class="btn btn-primary" target="_blank">
+                ✏️ Edit
+              </a>
+              ${count > 0 ? `<button class="btn btn-danger" onclick="resetPage('${page.file}')">Reset</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('stat-pages').textContent = totalPages;
+      document.getElementById('stat-content').textContent = totalContent;
+      
+      const size = new Blob([JSON.stringify(data)]).size;
+      document.getElementById('stat-size').textContent = size < 1024 
+        ? `${size} B` 
+        : `${(size/1024).toFixed(1)} KB`;
+      
+      document.getElementById('stat-updated').textContent = lastUpdate 
+        ? new Date(lastUpdate).toLocaleString('id-ID')
+        : 'Belum ada';
+    }
+
+    function exportData() {
+      const data = loadData();
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `cms-damara-backup-${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      alert('✅ Data berhasil di-export!');
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (confirm('Import akan MENGGANTI semua data. Lanjutkan?')) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            alert('✅ Data berhasil di-import!');
+            renderPages();
+          }
+        } catch {
+          alert('❌ File tidak valid!');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetPage(file) {
+      if (confirm(`Reset semua konten di "${file}"?`)) {
+        const data = loadData();
+        delete data[file];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        renderPages();
+      }
+    }
+
+    function resetAll() {
+      if (confirm('⚠️ RESET SEMUA DATA? Tindakan ini tidak bisa dibatalkan!')) {
+        if (confirm('Yakin 100%? Semua konten yang sudah diedit akan hilang!')) {
+          localStorage.removeItem(STORAGE_KEY);
+          renderPages();
+          alert('✅ Semua data telah direset.');
+        }
+      }
+    }
+
+    renderPages();
+  </script>
+</body>
+</html>
